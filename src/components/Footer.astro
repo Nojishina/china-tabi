@@ -1,0 +1,41 @@
+---
+import { categoryList } from '../lib/microcms';
+---
+
+<footer class="border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)]">
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Branding -->
+      <div>
+        <span class="font-serif text-lg font-bold">歩く中国</span>
+        <p class="mt-2 text-sm text-[color:var(--color-muted)] leading-relaxed">
+          日本人のための中国旅行ガイド。<br />
+          エリア情報、実用ガイド、旅行記をお届けします。
+        </p>
+      </div>
+      <!-- Categories -->
+      <div>
+        <h3 class="text-xs font-medium tracking-widest uppercase text-[color:var(--color-muted)] mb-4">カテゴリ</h3>
+        <ul class="space-y-2">
+          {categoryList.map((cat) => (
+            <li>
+              <a href={`/category/${cat.slug}`} class="text-sm hover:text-[color:var(--color-accent)] transition-colors">
+                {cat.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <!-- Links -->
+      <div>
+        <h3 class="text-xs font-medium tracking-widest uppercase text-[color:var(--color-muted)] mb-4">リンク</h3>
+        <ul class="space-y-2">
+          <li><a href="/about" class="text-sm hover:text-[color:var(--color-accent)] transition-colors">著者について</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-[color:var(--color-border)]">
+      <p class="text-xs text-[color:var(--color-muted)]">&copy; {new Date().getFullYear()} 歩く中国 All rights reserved.</p>
+    </div>
+  </div>
+</footer>

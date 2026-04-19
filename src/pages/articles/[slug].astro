@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArticles, getArticle, CATEGORIES, formatDate, type CategorySlug } from '../../lib/microcms';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+const category = article.category?.[0] as CategorySlug | undefined;
+const categoryLabel = category ? CATEGORIES[category]?.label : undefined;
+const categoryHref = category ? `/category/${category}` : '/';
+---
+
+<BaseLayout title={article.title} description={article.excerpt}>
+  <!-- Cover image -->
+  {article.cover && (
+    <div class="max-w-4xl mx-auto px-4 md:px-8 pt-8 md:pt-12">
+      <img
+        src={article.cover.url}
+        alt={article.title}
+        class="w-full h-auto"
+      />
+    </div>
+  )}
+
+  <article class="max-w-2xl mx-auto px-4 md:px-8 py-10 md:py-16">
+    <!-- Meta -->
+    <div class="flex items-center gap-3 mb-4">
+      {categoryLabel && (
+        <a href={categoryHref} class="text-xs font-medium tracking-wider text-[color:var(--color-accent)] hover:underline">
+          {categoryLabel}
+        </a>
+      )}
+      <time class="text-xs text-[color:var(--color-muted)]">
+        {formatDate(article.date)}
+      </time>
+    </div>
+
+    <!-- Title -->
+    <h1 class="font-serif text-2xl md:text-3xl leading-relaxed">{article.title}</h1>
+
+    <!-- Body -->
+    <div class="article-body mt-10 text-base leading-loose" set:html={article.body} />
+  </article>
+
+  <!-- Back link -->
+  <div class="max-w-2xl mx-auto px-4 md:px-8 pb-20">
+    <a
+      href={categoryHref}
+      class="text-xs tracking-wider text-[color:var(--color-muted)] hover:text-[color:var(--color-accent)] transition-colors"
+    >
+      ← {categoryLabel ? `${categoryLabel}に戻る` : '一覧に戻る'}
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-body :global(p) {
+    margin-bottom: 1.5em;
+  }
+  .article-body :global(h2) {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2.5em;
+    margin-bottom: 0.75em;
+  }
+  .article-body :global(h3) {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+  }
+  .article-body :global(img) {
+    width: 100%;
+    height: auto;
+    margin: 2em 0;
+  }
+  .article-body :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    margin: 1em 0;
+    padding-left: 1.5em;
+  }
+  .article-body :global(li) {
+    margin-bottom: 0.5em;
+  }
+  .article-body :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1em;
+    margin: 1.5em 0;
+    color: var(--color-muted);
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import { categoryList } from '../lib/microcms';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-[color:var(--color-bg)]/95 backdrop-blur-sm border-b border-[color:var(--color-border)]">
+  <div class="max-w-6xl mx-auto px-4 md:px-8">
+    <!-- Top bar: logo + tagline -->
+    <div class="flex items-center justify-between py-4">
+      <a href="/" class="block">
+        <span class="font-serif text-xl md:text-2xl font-bold tracking-wide">歩く中国</span>
+        <span class="hidden sm:inline ml-3 text-xs text-[color:var(--color-muted)] tracking-wider">日本人のための中国旅行ガイド</span>
+      </a>
+      <a
+        href="/about"
+        class:list={[
+          'text-xs tracking-wider hover:text-[color:var(--color-accent)] transition-colors',
+          currentPath === '/about' || currentPath === '/about/' ? 'text-[color:var(--color-accent)]' : 'text-[color:var(--color-muted)]',
+        ]}
+      >
+        著者について
+      </a>
+    </div>
+    <!-- Category nav -->
+    <nav class="-mb-px flex gap-1 overflow-x-auto scrollbar-hide">
+      {categoryList.map((cat) => {
+        const href = `/category/${cat.slug}`;
+        const isActive = currentPath.startsWith(href);
+        return (
+          <a
+            href={href}
+            class:list={[
+              'shrink-0 px-4 py-2.5 text-sm tracking-wider border-b-2 transition-colors',
+              isActive
+                ? 'border-[color:var(--color-accent)] text-[color:var(--color-accent)] font-medium'
+                : 'border-transparent text-[color:var(--color-muted)] hover:text-[color:var(--color-ink)] hover:border-[color:var(--color-border)]',
+            ]}
+          >
+            {cat.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+</style>
